@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trần Duy Đông — Matchday Player Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="magazine-shell">
+    <!-- Top Editorial Masthead -->
+    <header class="masthead">
+      <div class="masthead-brand">
+        <span class="masthead-tag">Matchday Profile</span>
+        <span class="masthead-edition">Trần Duy Đông • Portfolio Cá Nhân</span>
+      </div>
+      <div class="masthead-actions">
+        <button type="button" class="btn-utility" id="export-photos-btn">⬇ Sao lưu ảnh (.json)</button>
+        <button type="button" class="btn-utility" id="import-photos-btn">⬆ Khôi phục ảnh (.json)</button>
+      </div>
+    </header>
+
+    <!-- 2-Column Matchday Spread -->
+    <div class="matchday-layout">
+      <!-- Left Sticky Column: Player Card -->
+      <aside class="player-card-col" aria-label="Thẻ cầu thủ Trần Duy Đông">
+        <div class="player-card">
+          <div class="player-card-top">
+            <div class="jersey-block">
+              <span class="jersey-num">#64</span>
+              <span class="jersey-label">Khóa K64 • Hệ CLC</span>
+            </div>
+            <span class="club-pill">FTU • Quản trị Kinh doanh</span>
+          </div>
+
+          <!-- Personal Photo Slot -->
+          <div id="avatar-slot-mount"></div>
+
+          <div class="player-identity">
+            <h1 class="player-name">Trần Duy Đông</h1>
+            <p class="player-school">Trường Đại học Ngoại thương (FTU)</p>
+            <p class="player-faculty">K64 Khoa Quản trị Kinh doanh, hệ CLC</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-kicker">Tiếng Anh</div>
+              <div class="stat-val stat-val--gold">IELTS 7.0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-kicker">Tiếng Trung</div>
+              <div class="stat-val stat-val--emerald">HSK 3</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-kicker">CLB Bóng đá</div>
+              <div class="stat-val">Chủ tịch</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-kicker">Đoàn TN FTU</div>
+              <div class="stat-val">Ban TN-XH</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Column: Editorial Sections -->
+      <main class="editorial-col">
+        <nav class="section-tabs" aria-label="Chọn phần nội dung">
+          <button type="button" class="tab-btn is-active" data-tab="all">Tất cả</button>
+          <button type="button" class="tab-btn" data-tab="profile">01 Thông tin cá nhân</button>
+          <button type="button" class="tab-btn" data-tab="personal">02 Cá nhân</button>
+          <button type="button" class="tab-btn" data-tab="education">03 Học vấn</button>
+          <button type="button" class="tab-btn" data-tab="experience">04 Kinh nghiệm &amp; Hoạt động</button>
+        </nav>
+
+        <div class="sections-stack" id="sections-stack"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Lightbox Preview -->
+  <div class="lightbox-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Đóng xem ảnh">✕</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- Hidden File Inputs -->
+  <input type="file" id="single-photo-input" accept="image/*" class="sr-only" />
+  <input type="file" id="extra-photo-input" accept="image/*" multiple class="sr-only" />
+  <input type="file" id="import-json-input" accept="application/json" class="sr-only" />
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
